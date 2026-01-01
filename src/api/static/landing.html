@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BetOnMe - AI-Powered Betting Assistant</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+        }
+
+        .landing-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            max-width: 900px;
+            width: 90%;
+        }
+
+        .landing-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+        }
+
+        .landing-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: left;
+        }
+
+        .landing-hero h1 {
+            font-size: 42px;
+            margin-bottom: 20px;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .landing-hero p {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .features {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .features li {
+            margin-bottom: 12px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+        }
+
+        .features li:before {
+            content: "✓";
+            margin-right: 10px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .landing-buttons {
+            padding: 60px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 14px 24px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-login {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-login:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-signup {
+            background: #764ba2;
+            color: white;
+        }
+
+        .btn-signup:hover {
+            background: #63408c;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(118, 75, 162, 0.3);
+        }
+
+        .btn-demo {
+            background: #f0f0f0;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn-demo:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .divider {
+            text-align: center;
+            margin: 20px 0;
+            font-size: 14px;
+            color: #999;
+        }
+
+        .divider:before {
+            content: "";
+            display: inline-block;
+            width: 40%;
+            height: 1px;
+            background: #ddd;
+            vertical-align: middle;
+            margin-right: 10px;
+        }
+
+        .divider:after {
+            content: "";
+            display: inline-block;
+            width: 40%;
+            height: 1px;
+            background: #ddd;
+            vertical-align: middle;
+            margin-left: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .landing-content {
+                grid-template-columns: 1fr;
+            }
+
+            .landing-hero {
+                padding: 40px 30px;
+                text-align: center;
+            }
+
+            .landing-hero h1 {
+                font-size: 32px;
+            }
+
+            .landing-buttons {
+                padding: 40px 30px;
+            }
+        }
+
+        .icon {
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="landing-container">
+        <div class="landing-content">
+            <!-- Hero Section -->
+            <div class="landing-hero">
+                <h1>BetOnMe</h1>
+                <p>AI-Powered Betting Intelligence. Win smarter, not harder.</p>
+                
+                <ul class="features">
+                    <li>Real-time match predictions</li>
+                    <li>Value bet detection using Kelly Criterion</li>
+                    <li>Live odds from top bookmakers</li>
+                    <li>69%+ prediction accuracy</li>
+                    <li>Risk-adjusted betting strategy</li>
+                    <li>Personal betting analytics</li>
+                </ul>
+            </div>
+
+            <!-- Button Section -->
+            <div class="landing-buttons">
+                <div class="btn-group">
+                    <button class="btn btn-login" onclick="goToLogin()">
+                        <span class="icon">🔐</span>
+                        Login
+                    </button>
+                    <button class="btn btn-signup" onclick="goToSignup()">
+                        <span class="icon">✨</span>
+                        Sign Up
+                    </button>
+                </div>
+
+                <div class="divider">or</div>
+
+                <button class="btn btn-demo" onclick="goToDemo()">
+                    <span class="icon">👀</span>
+                    See Demo
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function goToLogin() {
+            window.location.href = '/auth?mode=login';
+        }
+
+        function goToSignup() {
+            window.location.href = '/auth?mode=signup';
+        }
+
+        function goToDemo() {
+            // Clear any existing token
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            // Go to dashboard in demo mode
+            window.location.href = '/dashboard?demo=true';
+        }
+
+        // If user is already logged in, redirect to dashboard
+        window.addEventListener('load', function() {
+            const token = localStorage.getItem('token');
+            if (token) {
+                window.location.href = '/dashboard';
+            }
+        });
+    </script>
+</body>
+</html>

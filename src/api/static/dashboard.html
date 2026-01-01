@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BetOnMe - Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+            color: #333;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar h1 {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .navbar-right {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            font-size: 12px;
+        }
+
+        .btn-logout {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid white;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-logout:hover {
+            background: white;
+            color: #667eea;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid #667eea;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #999;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .stat-change {
+            font-size: 12px;
+            color: #27ae60;
+            margin-top: 8px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .tab {
+            padding: 12px 20px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            color: #999;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .tab.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+        }
+
+        .match-item {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 15px;
+            padding: 15px;
+            border-bottom: 1px solid #f0f0f0;
+            align-items: center;
+        }
+
+        .match-item:last-child {
+            border-bottom: none;
+        }
+
+        .match-teams {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .team {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .odds-display {
+            display: flex;
+            gap: 10px;
+            font-size: 12px;
+        }
+
+        .odd {
+            background: #f0f0f0;
+            padding: 6px 12px;
+            border-radius: 5px;
+            text-align: center;
+            min-width: 50px;
+        }
+
+        .odd-label {
+            font-size: 10px;
+            color: #999;
+        }
+
+        .odd-value {
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #5568d3;
+        }
+
+        .btn-small {
+            padding: 6px 12px;
+            font-size: 11px;
+        }
+
+        .prediction-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .prediction-item {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .prediction-info h3 {
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .prediction-info p {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .prediction-status {
+            text-align: right;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .badge-win {
+            background: #27ae60;
+            color: white;
+        }
+
+        .badge-loss {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .badge-pending {
+            background: #f39c12;
+            color: white;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+
+        .empty-state h3 {
+            margin-bottom: 10px;
+            color: #666;
+        }
+
+        .demo-badge {
+            background: #f39c12;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .match-item {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <div class="navbar">
+        <h1>BetOnMe</h1>
+        <div class="navbar-right">
+            <div class="user-info">
+                <div id="username">Loading...</div>
+                <div id="balance" style="font-size: 14px; font-weight: 600;">Balance: --</div>
+            </div>
+            <div id="demoBadge" style="display: none;" class="demo-badge">DEMO MODE</div>
+            <button class="btn-logout" onclick="logout()">Logout</button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Statistics Cards -->
+        <div class="stats-grid" id="statsGrid">
+            <div class="stat-card">
+                <div class="stat-label">Total Bets</div>
+                <div class="stat-value" id="totalBets">-</div>
+                <div class="stat-change" id="betsTrend">+0 this week</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Win Rate</div>
+                <div class="stat-value" id="winRate">-</div>
+                <div class="stat-change" id="winRateTrend">↑ Improving</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Total Profit</div>
+                <div class="stat-value" id="totalProfit">-</div>
+                <div class="stat-change" id="profitTrend">+15% ROI</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Model Accuracy</div>
+                <div class="stat-value" id="accuracy">69.2%</div>
+                <div class="stat-change">Stable</div>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('matches')">Upcoming Matches</button>
+            <button class="tab" onclick="switchTab('predictions')">My Predictions</button>
+            <button class="tab" onclick="switchTab('bets')">My Bets</button>
+        </div>
+
+        <!-- Matches Tab -->
+        <div id="matches" class="tab-content active">
+            <div class="card">
+                <h2 style="margin-bottom: 20px;">Upcoming Matches & Odds</h2>
+                <div id="matchesList"></div>
+            </div>
+        </div>
+
+        <!-- Predictions Tab -->
+        <div id="predictions" class="tab-content">
+            <div class="card">
+                <h2 style="margin-bottom: 20px;">Your Predictions</h2>
+                <div id="predictionsList" class="prediction-list"></div>
+            </div>
+        </div>
+
+        <!-- Bets Tab -->
+        <div id="bets" class="tab-content">
+            <div class="card">
+                <h2 style="margin-bottom: 20px;">Your Bets</h2>
+                <div id="betsList" class="prediction-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let isDemo = false;
+        let user = null;
+
+        // Initialize
+        window.addEventListener('load', function() {
+            const params = new URLSearchParams(window.location.search);
+            isDemo = params.get('demo') === 'true';
+            
+            if (isDemo) {
+                loadDemoMode();
+            } else {
+                loadUserData();
+            }
+        });
+
+        function switchTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+            
+            // Load content
+            if (tabName === 'matches') loadMatches();
+            else if (tabName === 'predictions') loadPredictions();
+            else if (tabName === 'bets') loadBets();
+        }
+
+        async function loadUserData() {
+            const token = localStorage.getItem('token');
+            
+            if (!token) {
+                window.location.href = '/';
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/user', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (!response.ok) {
+                    localStorage.removeItem('token');
+                    window.location.href = '/';
+                    return;
+                }
+
+                user = await response.json();
+                
+                // Update UI
+                document.getElementById('username').textContent = `@${user.username}`;
+                document.getElementById('balance').textContent = `Balance: $${user.balance.toFixed(2)}`;
+                document.getElementById('totalBets').textContent = user.bets_placed;
+                document.getElementById('winRate').textContent = user.win_rate ? `${user.win_rate.toFixed(1)}%` : '-';
+                document.getElementById('totalProfit').textContent = `$${user.total_profit_loss.toFixed(2)}`;
+                
+                // Load matches
+                loadMatches();
+            } catch (error) {
+                console.error('Error loading user data:', error);
+            }
+        }
+
+        function loadDemoMode() {
+            // Show demo badge
+            document.getElementById('demoBadge').style.display = 'block';
+            
+            // Load demo data
+            document.getElementById('username').textContent = 'Demo User';
+            document.getElementById('balance').textContent = 'Balance: $2,500.00';
+            document.getElementById('totalBets').textContent = '125';
+            document.getElementById('winRate').textContent = '69.6%';
+            document.getElementById('totalProfit').textContent = '$1,250.50';
+            
+            loadMatches();
+            loadDemoPredictions();
+        }
+
+        async function loadMatches() {
+            try {
+                const url = isDemo ? '/api/matches?demo=true' : '/api/matches';
+                const response = await fetch(url);
+                const matches = await response.json();
+
+                let html = '';
+                
+                if (!matches || matches.length === 0) {
+                    html = '<div class="empty-state"><h3>No upcoming matches</h3><p>Check back soon</p></div>';
+                } else {
+                    for (const match of matches) {
+                        const odds = match.odds || { home: 0, draw: 0, away: 0 };
+                        html += `
+                            <div class="match-item">
+                                <div class="match-teams">
+                                    <span class="team">${match.home_team}</span>
+                                    <span>vs</span>
+                                    <span class="team">${match.away_team}</span>
+                                </div>
+                                <div>
+                                    <div style="font-size: 12px; color: #999;">
+                                        ${new Date(match.match_date).toLocaleDateString()}
+                                    </div>
+                                </div>
+                                <div class="odds-display">
+                                    <div class="odd">
+                                        <div class="odd-label">Home</div>
+                                        <div class="odd-value">${odds.home ? odds.home.toFixed(2) : '-'}</div>
+                                    </div>
+                                    <div class="odd">
+                                        <div class="odd-label">Draw</div>
+                                        <div class="odd-value">${odds.draw ? odds.draw.toFixed(2) : '-'}</div>
+                                    </div>
+                                    <div class="odd">
+                                        <div class="odd-label">Away</div>
+                                        <div class="odd-value">${odds.away ? odds.away.toFixed(2) : '-'}</div>
+                                    </div>
+                                </div>
+                                <div>
+                                    ${!isDemo ? `
+                                        <button class="btn btn-small" onclick="showBetModal(${match.id}, '${match.home_team}', '${match.away_team}')">
+                                            Place Bet
+                                        </button>
+                                    ` : '<button class="btn btn-small" disabled>Demo Mode</button>'}
+                                </div>
+                            </div>
+                        `;
+                    }
+                }
+                
+                document.getElementById('matchesList').innerHTML = html;
+            } catch (error) {
+                console.error('Error loading matches:', error);
+            }
+        }
+
+        async function loadPredictions() {
+            if (isDemo) {
+                loadDemoPredictions();
+                return;
+            }
+
+            try {
+                const token = localStorage.getItem('token');
+                const response = await fetch('/api/predictions', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                const predictions = await response.json();
+                let html = '';
+
+                if (!predictions || predictions.length === 0) {
+                    html = '<div class="empty-state"><h3>No predictions yet</h3></div>';
+                } else {
+                    for (const pred of predictions) {
+                        const status = pred.is_correct ? 'win' : (pred.actual_result ? 'loss' : 'pending');
+                        html += `
+                            <div class="prediction-item">
+                                <div class="prediction-info">
+                                    <h3>Match #${pred.match_id}</h3>
+                                    <p>Prediction: <strong>${pred.prediction}</strong> (${(pred.confidence*100).toFixed(0)}% confidence)</p>
+                                    <p style="font-size: 11px; margin-top: 5px;">${new Date(pred.created_at).toLocaleDateString()}</p>
+                                </div>
+                                <div class="prediction-status">
+                                    <span class="badge badge-${status}">${status.toUpperCase()}</span>
+                                </div>
+                            </div>
+                        `;
+                    }
+                }
+
+                document.getElementById('predictionsList').innerHTML = html;
+            } catch (error) {
+                console.error('Error loading predictions:', error);
+            }
+        }
+
+        function loadDemoPredictions() {
+            const predictions = [
+                { match: 'Arsenal vs Chelsea', prediction: 'Home Win', confidence: 0.72, status: 'pending' },
+                { match: 'Man City vs Liverpool', prediction: 'Draw', confidence: 0.61, status: 'won' },
+                { match: 'Man United vs Tottenham', prediction: 'Home Win', confidence: 0.68, status: 'pending' },
+            ];
+
+            let html = '';
+            for (const pred of predictions) {
+                html += `
+                    <div class="prediction-item">
+                        <div class="prediction-info">
+                            <h3>${pred.match}</h3>
+                            <p>Prediction: <strong>${pred.prediction}</strong> (${(pred.confidence*100).toFixed(0)}% confidence)</p>
+                        </div>
+                        <div class="prediction-status">
+                            <span class="badge badge-${pred.status}">${pred.status.toUpperCase()}</span>
+                        </div>
+                    </div>
+                `;
+            }
+
+            document.getElementById('predictionsList').innerHTML = html;
+        }
+
+        async function loadBets() {
+            if (isDemo) {
+                loadDemoBets();
+                return;
+            }
+
+            try {
+                const token = localStorage.getItem('token');
+                const response = await fetch('/api/bets', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                const bets = await response.json();
+                let html = '';
+
+                if (!bets || bets.length === 0) {
+                    html = '<div class="empty-state"><h3>No bets placed yet</h3><p>Go to Upcoming Matches and place your first bet</p></div>';
+                } else {
+                    for (const bet of bets) {
+                        const status = bet.status.toUpperCase();
+                        html += `
+                            <div class="prediction-item">
+                                <div class="prediction-info">
+                                    <h3>Match #${bet.match_id} - ${bet.outcome.toUpperCase()}</h3>
+                                    <p>Stake: $${bet.stake.toFixed(2)} @ ${bet.odds.toFixed(2)} odds</p>
+                                    <p style="font-size: 11px; margin-top: 5px;">${new Date(bet.placed_at).toLocaleDateString()}</p>
+                                </div>
+                                <div class="prediction-status">
+                                    <span class="badge badge-${bet.status}">${status}</span>
+                                    ${bet.profit_loss ? `<div style="margin-top: 8px; font-size: 12px; font-weight: 600;">P/L: $${bet.profit_loss.toFixed(2)}</div>` : ''}
+                                </div>
+                            </div>
+                        `;
+                    }
+                }
+
+                document.getElementById('betsList').innerHTML = html;
+            } catch (error) {
+                console.error('Error loading bets:', error);
+            }
+        }
+
+        function loadDemoBets() {
+            const bets = [
+                { match: 'Arsenal vs Chelsea', outcome: 'home', stake: 50, odds: 1.85, status: 'won', pl: 42.50 },
+                { match: 'Man City vs Liverpool', outcome: 'draw', stake: 25, odds: 3.20, status: 'lost', pl: -25 },
+                { match: 'Man United vs Tottenham', outcome: 'home', stake: 40, odds: 2.05, status: 'pending', pl: 0 },
+            ];
+
+            let html = '';
+            for (const bet of bets) {
+                html += `
+                    <div class="prediction-item">
+                        <div class="prediction-info">
+                            <h3>${bet.match} - ${bet.outcome.toUpperCase()}</h3>
+                            <p>Stake: $${bet.stake} @ ${bet.odds} odds</p>
+                        </div>
+                        <div class="prediction-status">
+                            <span class="badge badge-${bet.status}">${bet.status.toUpperCase()}</span>
+                            <div style="margin-top: 8px; font-size: 12px; font-weight: 600;">P/L: $${bet.pl.toFixed(2)}</div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            document.getElementById('betsList').innerHTML = html;
+        }
+
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = '/';
+        }
+
+        function showBetModal(matchId, homeTeam, awayTeam) {
+            alert(`Bet placement coming soon!\n\n${homeTeam} vs ${awayTeam}`);
+        }
+    </script>
+</body>
+</html>
